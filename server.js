@@ -32,6 +32,7 @@ const { initDatabase } = require('./src/db/database');
 initDatabase();
 
 const PORT = process.env.PORT || 5000;
+const HOST = process.env.HOST || '127.0.0.1';
 
 // Try loading Express and CORS if installed
 let expressApp = null;
@@ -46,14 +47,13 @@ try {
 
     const app = express();
     app.use(helmet({ contentSecurityPolicy: false }));
-    app.use(cors({
-        origin: (origin, callback) => {
-            if (!origin) return callback(null, true);
-            const allowed = (process.env.CORS_ORIGINS || '').split(',').map(value => value.trim()).filter(Boolean);
-            if (allowed.length === 0 || allowed.includes(origin)) return callback(null, true);
-            return callback(new Error('Origin not allowed'));
-        },
-        methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
+    app.use(cors((req, callback) => {
+        const origin = req.get('Origin');
+        const allowed = (process.env.CORS_ORIGINS || '').split(',').map(value => value.trim()).filter(Boolean);
+        callback(null, {
+            origin: origin && allowed.includes(origin) ? origin : false,
+            methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
+        });
     }));
     app.use(express.json());
     app.use(express.urlencoded({ extended: true }));
@@ -104,7 +104,6 @@ const orderService = require('./src/services/orderService');
 function sendJson(res, statusCode, data) {
     res.writeHead(statusCode, {
         'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
         'Access-Control-Allow-Headers': 'Content-Type, Authorization'
     });
@@ -130,8 +129,9 @@ function parseBody(req) {
 const nativeServer = http.createServer(async (req, res) => {
     const origin = req.headers.origin;
     const allowedOrigins = (process.env.CORS_ORIGINS || '').split(',').map(value => value.trim()).filter(Boolean);
-    if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
-        res.setHeader('Access-Control-Allow-Origin', origin || '*');
+    if (origin && allowedOrigins.includes(origin)) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Vary', 'Origin');
     }
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
@@ -266,13 +266,13 @@ const nativeServer = http.createServer(async (req, res) => {
 const serverToRun = expressApp || nativeServer;
 
 if (require.main === module) {
-    serverToRun.listen(PORT, () => {
+    serverToRun.listen(PORT, HOST, () => {
         const mode = expressApp ? 'Express.js Mode' : 'Native Zero-Dependency Mode';
         console.log(`=================================================`);
         console.log(`👟 SnEAKs Vault Ghana Backend is online!`);
         console.log(`⚡ Engine:              ${mode}`);
         console.log(`🗄️  Database:            SQLite (src/data/sneaks.db)`);
-        console.log(`🚀 Live URL:            http://localhost:${PORT}`);
+        console.log(`🚀 Live URL:            http://${HOST}:${PORT}`);
         console.log(`📡 API Health Check:    http://localhost:${PORT}/api/health`);
         console.log(`📦 Products Endpoint:   http://localhost:${PORT}/api/products`);
         console.log(`📋 Orders Endpoint:     http://localhost:${PORT}/api/orders`);

@@ -2705,7 +2705,7 @@
             </div>
 
             <div style="display: flex; gap: 8px; margin-bottom: 1.25rem;">
-                <input type="text" id="track-ref-input" placeholder="Enter Order Ref (e.g. #SNK-74892)"
+                <input type="text" id="track-ref-input" placeholder="Enter your full order reference"
                     style="flex:1; padding: 10px 14px; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text-main); font-weight: 700; font-size: 0.95rem; text-transform: uppercase;"
                     onkeydown="if(event.key==='Enter') performOrderTrack()">
                 <button type="button" class="btn-drawer-checkout" onclick="performOrderTrack()"
@@ -2718,7 +2718,7 @@
                 <div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
                     <i class="fas fa-shoe-prints"
                         style="font-size: 2.5rem; margin-bottom: 0.8rem; color: var(--border-hover);"></i>
-                    <p style="font-size: 0.9rem;">Enter your <strong>#SNK-</strong> reference code received at checkout
+                    <p style="font-size: 0.9rem;">Enter the full <strong>#SNK-</strong> reference code received at checkout
                         to view live order progress.</p>
                 </div>
             </div>
@@ -2803,7 +2803,7 @@
             </div>
             <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--text-main);">Order Received!</h2>
             <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem;">Order Reference: <strong
-                    id="order-ref-code" style="color: var(--primary);">#SNK-8921</strong></p>
+                    id="order-ref-code" style="color: var(--primary);">#SNK-...</strong></p>
 
             <div style="background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; margin: 1.25rem 0; text-align: left; font-size: 0.9rem;"
                 id="order-receipt-details">
@@ -3306,7 +3306,7 @@
 
             let queryRef = input.value.trim().toUpperCase();
             if (!queryRef) {
-                showToast('Please enter an order reference code (e.g. #SNK-12345)');
+                showToast('Please enter your full order reference code');
                 return;
             }
             if (!queryRef.startsWith('#')) {
@@ -4170,7 +4170,9 @@
             const address = document.getElementById('cust-address').value.trim();
             const region = document.getElementById('cust-region').value;
 
-            let orderRef = '#SNK-' + Math.floor(10000 + Math.random() * 90000);
+            const orderRefBytes = new Uint8Array(16);
+            window.crypto.getRandomValues(orderRefBytes);
+            let orderRef = '#SNK-' + Array.from(orderRefBytes, byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
             const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
             let paymentMethodName = "Cash on Delivery (Pay rider on arrival)";
