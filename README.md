@@ -6,11 +6,11 @@ Modern RESTful API and backend server for **SnEAKs Vault**, Ghana's exclusive sn
 
 ## 🚀 Features
 
-- **Product Catalog API**: Full CRUD, category filtering, keyword search, price range filters, and multi-mode sorting (`price-low`, `price-high`, `name-az`, `featured`).
+- **Product Catalog API**: Real-time SQLite product listing, category lookup, keyword search, price range filters, and multi-mode sorting (`price-low`, `price-high`, `name-az`, `featured`).
 - **Inventory Stock Control**: Real-time size-level inventory decrementing upon order placement and restock upon cancellation.
-- **Live Order Tracking**: Customer lookup via a high-entropy `#SNK-` reference code with a 4-step delivery progress stepper (`Order Placed` ➔ `Payment Verified` ➔ `Dispatched` ➔ `Delivered`).
-- **Order Management API**: Submit orders with items, calculate subtotal and free express dispatch thresholds (GH₵ 800+), generate cryptographically random `#SNK-` order references, and track status (`pending_payment`, `payment_verified`, `pending_dispatch`, `dispatched`, `delivered`, `cancelled`).
-- **Mobile Money (MoMo) Integration**: Pre-formatted WhatsApp order dispatch receipts, official MoMo line verification (`0256514988`), and transaction logging.
+- **Live Order Tracking**: Customer lookup via a high-entropy `#SNK-` reference code with a 4-step delivery progress stepper (`Order Placed` ➔ `Vault Confirmed` ➔ `Dispatched` ➔ `Delivered`).
+- **Order Management API**: Submit Cash on Delivery orders with atomic stock reservation, compute server-authoritative totals and free express dispatch thresholds (GH₵ 800+), and generate cryptographically random `#SNK-` order references.
+- **Dispatch & WhatsApp Receipts**: Pre-formatted WhatsApp order dispatch links (`wa.me/233501019565`) and official MoMo info endpoint (`0256514988`).
 - **Persistent Data Store**: Native SQLite database (`src/data/sneaks.db`) with zero external binary dependencies via Node.js `node:sqlite`, with public catalog fallback synchronization (`src/data/products.json`).
 - **Apple Design & Mobile Optimization**: iOS-inspired Bottom Sheet modal system, responsive 2-column mobile sneaker grid, swipeable horizontal category filter rail, safe-area inset adaptation, and a floating mobile bottom navigation bar.
 - **Static Frontend Serving**: Serves the `index.html` storefront directly at `http://localhost:5000`.
@@ -120,7 +120,7 @@ Server binds to **`127.0.0.1:5000`** by default. Configure `HOST` and `PORT` as 
 
 * **`GET /api/products`**
   * Query parameters:
-    * `category`: Filter by category (e.g. `Lifestyle`, `Streetwear`, `Low Tops`, `High Tops`, `Chunky`, `Performance`, `Court`, `Runners`).
+    * `category`: Filter by category (e.g. `Lifestyle`, `Streetwear`, `Low Tops`, `High Tops`, `Chunky`, `Performance`, `Court`, `Runners`, `Casual`).
     * `search`: Search sneaker name, category, or tag (e.g. `?search=jordan`).
     * `sort`: `price-low`, `price-high`, `name-az`, or `featured`.
     * `minPrice` / `maxPrice`: Numerical price boundaries.
@@ -128,47 +128,15 @@ Server binds to **`127.0.0.1:5000`** by default. Configure `HOST` and `PORT` as 
   * Returns list of all available categories.
 * **`GET /api/products/:id`**
   * Returns product details for a specific sneaker ID.
-* **`PATCH /api/products/:id/inventory`**
-  * Adjust size-level inventory for a sneaker model (Admin).
-  * Request Body:
-    ```json
-    {
-      "inventory": {
-        "EU 39": 5,
-        "EU 40": 5,
-        "EU 41": 6,
-        "EU 42": 8,
-        "EU 43": 7,
-        "EU 44": 5,
-        "EU 45": 3
-      }
-    }
-    ```
-* **`POST /api/products`**
-  * Add a new sneaker to catalog (Admin).
-  * Request Body:
-    ```json
-    {
-      "name": "Nike Dunk Low Retro White Black",
-      "price": 650.00,
-      "originalPrice": 750.00,
-      "tag": "Bestseller",
-      "category": "Low Tops",
-      "image": "https://example.com/shoe.jpg",
-      "description": "Iconic panda colorway."
-    }
-    ```
-* **`PUT /api/products/:id`**
-  * Update product details or price.
-* **`DELETE /api/products/:id`**
-  * Remove sneaker from catalog.
+* **Disabled Admin Mutation Routes (`404 Route not available.`):**
+  * `POST /api/products`, `PUT /api/products/:id`, `PATCH /api/products/:id/inventory`, and `DELETE /api/products/:id` are currently disabled on public routes.
 
 ---
 
 ### 3. Orders
 
 * **`POST /api/orders`**
-  * Submit a new customer order.
+  * Submit a new Cash on Delivery customer order. Server validates available stock atomically, recalculates prices from SQLite, and caps item quantity (`1–10`).
   * Request Body:
     ```json
     {
@@ -179,14 +147,12 @@ Server binds to **`127.0.0.1:5000`** by default. Configure `HOST` and `PORT` as 
         "address": "House No. 14, East Legon",
         "region": "Accra - East Legon / Airport / Cantonments"
       },
-      "paymentMethod": "momo",
+      "paymentMethod": "cod",
       "items": [
         {
           "id": 7,
-          "name": "Air Jordan 1 High OG",
-          "size": "US 10",
+          "size": "EU 42",
           "color": "Bred",
-          "price": 500.00,
           "quantity": 1
         }
       ]
@@ -199,7 +165,7 @@ Server binds to **`127.0.0.1:5000`** by default. Configure `HOST` and `PORT` as 
       "message": "Order placed successfully.",
       "data": {
         "orderRef": "#SNK-0123456789ABCDEF0123456789ABCDEF",
-        "status": "pending_payment",
+        "status": "pending_dispatch",
         "subtotal": 500.00,
         "totalAmount": 500.00,
         "whatsappDispatchUrl": "https://wa.me/233501019565?text=...",
@@ -207,30 +173,19 @@ Server binds to **`127.0.0.1:5000`** by default. Configure `HOST` and `PORT` as 
       }
     }
     ```
-* **`GET /api/orders`**
-  * Retrieve all orders (optional query: `?status=pending_payment` or `?search=0244123456`).
 * **`GET /api/orders/:ref`**
-  * Retrieve public tracking details by full reference (e.g. `/api/orders/%23SNK-0123456789ABCDEF0123456789ABCDEF`).
-* **`PATCH /api/orders/:ref/status`**
-  * Update order status:
-    ```json
-    { "status": "dispatched" }
-    ```
+  * Retrieve privacy-redacted public tracking details by full 32-hex reference (e.g. `/api/orders/%23SNK-0123456789ABCDEF0123456789ABCDEF`). Returns `orderRef`, `status`, timestamps, `delivery`, `totalAmount`, and `payment.status`.
+* **Disabled Admin Order Routes (`404 Route not available.`):**
+  * `GET /api/orders` and `PATCH /api/orders/:ref/status` are disabled on public routes.
 
 ---
 
-### 4. Payments (MoMo Desk)
+### 4. Payments
 
 * **`GET /api/payments/momo/info`**
-  * Official MoMo account line and payment instructions.
+  * Official MoMo account line and instructions (storefront checkout currently defaults to Cash on Delivery).
 * **`POST /api/payments/momo/verify`**
-  * Mark an order verified with customer's MoMo transaction reference:
-    ```json
-    {
-      "orderRef": "#SNK-59281",
-      "transactionRef": "MTN-TXN-9823419"
-    }
-    ```
+  * Disabled (`503 Service Unavailable` — payment is confirmed by the dispatch desk only).
 
 ---
 

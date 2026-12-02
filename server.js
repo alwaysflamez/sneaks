@@ -202,9 +202,13 @@ const nativeServer = http.createServer(async (req, res) => {
 
         // Place Order
         if (pathname === '/api/orders' && req.method === 'POST') {
-            const body = await parseBody(req);
-            const order = orderService.create(body);
-            return sendJson(res, 201, { success: true, message: 'Order created', data: order });
+            try {
+                const body = await parseBody(req);
+                const order = orderService.create(body);
+                return sendJson(res, 201, { success: true, message: 'Order created', data: order });
+            } catch (orderErr) {
+                return sendJson(res, 400, { success: false, message: orderErr.message });
+            }
         }
 
         // Track Order by Ref (GET /api/orders/:ref)

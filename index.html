@@ -1507,75 +1507,7 @@
             }
         }
 
-        /* MoMo Box */
-        .momo-box {
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(245, 158, 11, 0.05) 100%);
-            border: 1px solid rgba(245, 158, 11, 0.4);
-            padding: 1.25rem;
-            border-radius: var(--radius-md);
-            text-align: center;
-        }
-
-        .momo-box .momo-title {
-            font-weight: 800;
-            color: var(--gold);
-            font-size: 0.95rem;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .momo-networks {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 0.6rem;
-        }
-
-        .momo-badge {
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 2px 8px;
-            border-radius: 4px;
-            text-transform: uppercase;
-        }
-
-        .momo-badge.mtn {
-            background: #fbbf24;
-            color: #78350f;
-        }
-
-        .momo-badge.telecel {
-            background: #ef4444;
-            color: #fff;
-        }
-
-        .momo-badge.at {
-            background: #3b82f6;
-            color: #fff;
-        }
-
-        .momo-number-wrapper {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--bg-card);
-            padding: 0.5rem 1.2rem;
-            border-radius: var(--radius-full);
-            border: 1px dashed var(--gold);
-            margin: 0.4rem 0 0.8rem;
-        }
-
-        .momo-box .momo-number {
-            font-size: 1.5rem;
-            font-weight: 900;
-            color: var(--text-main);
-            letter-spacing: 1.5px;
-            font-family: var(--font-heading);
-        }
-
+        /* Secondary Action Button */
         .btn-copy-momo {
             background: var(--gold);
             color: #000;
@@ -2245,20 +2177,6 @@
             box-shadow: 0 0 6px #f59e0b;
         }
 
-        /* Admin Desk Order Cards */
-        .order-card-admin {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 1rem;
-            margin-bottom: 0.85rem;
-            transition: var(--transition);
-        }
-
-        .order-card-admin:hover {
-            border-color: var(--border-hover);
-        }
-
         .status-badge-admin {
             display: inline-block;
             font-size: 0.72rem;
@@ -2293,54 +2211,10 @@
             border: 1px solid rgba(168, 85, 247, 0.3);
         }
 
-        /* Admin PIN Gate Styles */
-        .pin-inputs-container {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin: 1.25rem 0;
-        }
-
-        .pin-box {
-            width: 54px;
-            height: 60px;
-            border-radius: var(--radius-md);
-            border: 2px solid var(--border);
-            background: var(--bg-surface);
-            color: var(--text-main);
-            font-size: 1.8rem;
-            font-weight: 800;
-            text-align: center;
-            transition: var(--transition);
-        }
-
-        .pin-box:focus {
-            border-color: var(--primary);
-            outline: none;
-            box-shadow: 0 0 0 3px var(--primary-glow);
-        }
-
-        .pin-box.error {
-            border-color: #ef4444;
-            animation: pinShake 0.35s ease-in-out;
-        }
-
-        @keyframes pinShake {
-
-            0%,
-            100% {
-                transform: translateX(0);
-            }
-
-            20%,
-            60% {
-                transform: translateX(-6px);
-            }
-
-            40%,
-            80% {
-                transform: translateX(6px);
-            }
+        .status-badge-admin.cancelled {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
         }
 
         /* Size Pill Inventory States */
@@ -2436,54 +2310,6 @@
         .track-step.completed .step-label {
             color: var(--text-main);
             font-weight: 800;
-        }
-
-        /* Inventory Admin Table */
-        .inv-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.82rem;
-        }
-
-        .inv-table th,
-        .inv-table td {
-            padding: 8px 10px;
-            border-bottom: 1px solid var(--border);
-            text-align: left;
-            vertical-align: middle;
-        }
-
-        .inv-table th {
-            background: var(--bg-surface);
-            color: var(--text-muted);
-            font-weight: 700;
-        }
-
-        .inv-size-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            padding: 3px 6px;
-            border-radius: 4px;
-            font-size: 0.76rem;
-            margin: 2px;
-        }
-
-        .inv-size-pill button {
-            background: none;
-            border: none;
-            color: var(--primary);
-            cursor: pointer;
-            font-weight: 800;
-            padding: 0 4px;
-            font-size: 0.85rem;
-            line-height: 1;
-        }
-
-        .inv-size-pill button:hover {
-            color: #ffffff;
         }
     </style>
 </head>
@@ -2615,7 +2441,7 @@
         <!-- Section Results Header -->
         <div class="results-header">
             <h2><i class="fas fa-fire-flame-curved" style="color: var(--primary);"></i> Trending Kicks</h2>
-            <span class="results-count" id="results-count">Showing 18 pairs</span>
+            <span class="results-count" id="results-count">Showing 22 pairs</span>
         </div>
 
         <!-- Product Grid -->
@@ -2910,7 +2736,7 @@
                 .replace(/'/g, '&#039;');
         }
 
-        // EXPANDED 18-SNEAKER CATALOG WITH EXACT VERIFIED MATCHING IMAGES
+        // EXPANDED 22-SNEAKER CATALOG WITH EXACT VERIFIED MATCHING IMAGES
         const products = [
             {
                 id: 1,
@@ -3185,26 +3011,33 @@
 
         // Backend API Integration Layer
         let isBackendConnected = false;
-        let deskOrders = [];
+
+        function getSizeStock(product, size) {
+            if (!product || !product.inventory) return 0;
+            const val = product.inventory[size];
+            return val !== undefined ? Math.max(0, Number(val) || 0) : 0;
+        }
+
+        function pickDefaultSize(product) {
+            const availableSizes = Object.keys(product?.inventory || {}).filter(s => getSizeStock(product, s) > 0);
+            return availableSizes.includes('EU 42') ? 'EU 42' : (availableSizes[0] || 'EU 42');
+        }
 
         function getApiUrl() {
-            return localStorage.getItem('sneaks_api_url') || (
-                (window.location.port === '5000' || window.location.origin.includes(':5000'))
-                    ? '/api'
-                    : 'http://localhost:5000/api'
-            );
+            const override = localStorage.getItem('sneaks_api_url');
+            if (override) return override;
+            const { protocol, port } = window.location;
+            const isSeparateDevServer = ['3000', '4173', '5173', '5500', '5501', '8080'].includes(port);
+            if ((protocol === 'http:' || protocol === 'https:') && !isSeparateDevServer) {
+                return '/api';
+            }
+            return 'http://localhost:5000/api';
         }
 
         async function checkBackendStatus() {
             const apiUrl = getApiUrl();
             const statusDot = document.getElementById('status-dot');
             const statusText = document.getElementById('status-text');
-            const modalDot = document.getElementById('modal-status-dot');
-            const modalText = document.getElementById('modal-conn-text');
-            const urlInput = document.getElementById('api-url-input');
-            const detailsEl = document.getElementById('conn-details');
-
-            if (urlInput) urlInput.value = apiUrl;
 
             try {
                 const startTime = performance.now();
@@ -3212,43 +3045,20 @@
                 const pingTime = Math.round(performance.now() - startTime);
 
                 if (res.ok) {
-                    const health = await res.json();
+                    await res.json();
                     isBackendConnected = true;
 
                     if (statusDot) statusDot.className = 'status-dot online';
                     if (statusText) statusText.textContent = `Backend: Connected (${pingTime}ms)`;
-                    if (modalDot) modalDot.className = 'status-dot online';
-                    if (modalText) modalText.textContent = `Connected (${health.mode || 'Online'})`;
-                    if (detailsEl) {
-                        detailsEl.innerHTML = `<span style="color:#10b981; font-weight:700;"><i class="fas fa-check-circle"></i> Live REST API Active on port 5000</span> • Latency: <strong>${pingTime}ms</strong> • Service: ${health.service || 'SnEAKs API'}`;
-                    }
                     return true;
                 }
             } catch (err) {
                 isBackendConnected = false;
                 if (statusDot) statusDot.className = 'status-dot offline';
                 if (statusText) statusText.textContent = 'Vault: Standalone Mode';
-                if (modalDot) modalDot.className = 'status-dot offline';
-                if (modalText) modalText.textContent = 'Standalone Mode (Offline)';
-                if (detailsEl) {
-                    detailsEl.innerHTML = `<span style="color:#f59e0b;"><i class="fas fa-info-circle"></i> Backend not detected at ${apiUrl}</span> — Run <strong>start-server.bat</strong> in your project folder to launch the server!`;
-                }
                 return false;
             }
-        }
-
-        async function testBackendConnection() {
-            const input = document.getElementById('api-url-input');
-            if (input && input.value.trim()) {
-                localStorage.setItem('sneaks_api_url', input.value.trim());
-            }
-            const online = await checkBackendStatus();
-            if (online) {
-                showToast('<i class="fas fa-check-circle" style="color:#10b981;"></i> Connected to SnEAKs Backend Server!');
-                fetchProductsFromBackend();
-            } else {
-                showToast('<i class="fas fa-exclamation-triangle" style="color:#f59e0b;"></i> Could not reach server at that address. Make sure server is running.');
-            }
+            return false;
         }
 
         async function fetchProductsFromBackend() {
@@ -3259,11 +3069,37 @@
                     if (json.success && Array.isArray(json.data) && json.data.length > 0) {
                         products.length = 0;
                         products.push(...json.data);
+
+                        const invCache = {};
+                        let cartChanged = false;
+
                         products.forEach(p => {
-                            if (!cardSelections[p.id]) {
-                                cardSelections[p.id] = { size: 'EU 42', color: '' };
+                            invCache[p.id] = p.inventory || { ...DEFAULT_INVENTORY_MAP };
+                            const currentSel = cardSelections[p.id]?.size;
+                            if (!cardSelections[p.id] || getSizeStock(p, currentSel) <= 0) {
+                                cardSelections[p.id] = {
+                                    size: pickDefaultSize(p),
+                                    color: cardSelections[p.id]?.color || ''
+                                };
                             }
                         });
+                        localStorage.setItem('sneaks_inventory', JSON.stringify(invCache));
+
+                        // Keep cart pricing and image metadata aligned with live backend catalog
+                        cart.forEach(item => {
+                            const liveProd = products.find(p => p.id === item.id);
+                            if (liveProd) {
+                                if (item.price !== liveProd.price || item.name !== liveProd.name || item.image !== liveProd.image) {
+                                    item.price = liveProd.price;
+                                    item.name = liveProd.name;
+                                    item.image = liveProd.image;
+                                    item.fallbackImage = liveProd.fallbackImage;
+                                    cartChanged = true;
+                                }
+                            }
+                        });
+                        if (cartChanged) saveCart();
+
                         renderFilters();
                         renderProducts();
                         console.log('✅ Synchronized inventory with SnEAKs backend API.');
@@ -3318,18 +3154,26 @@
 
             let order = null;
 
-            // 1. Try local storage cache
+            // 1. Check same-browser cache (for customer/item summary on local device)
             const localOrders = JSON.parse(localStorage.getItem('sneaks_orders')) || [];
-            order = localOrders.find(o => o.orderRef.toUpperCase() === queryRef);
+            const localOrder = localOrders.find(o => o.orderRef.toUpperCase() === queryRef) || null;
+            order = localOrder;
 
-            // 2. Try backend REST API
+            // 2. Query backend public tracking endpoint (authoritative status, delivery tier, payment status)
             try {
                 const res = await fetch(`${getApiUrl()}/orders/${encodeURIComponent(queryRef)}`, { signal: AbortSignal.timeout(3000) });
                 if (res.ok) {
                     const json = await res.json();
                     if (json.success && json.data) {
-                        order = json.data;
+                        order = localOrder ? {
+                            ...localOrder,
+                            ...json.data,
+                            payment: { ...(localOrder.payment || {}), ...(json.data.payment || {}) },
+                            delivery: { ...(localOrder.delivery || {}), ...(json.data.delivery || {}) }
+                        } : json.data;
                     }
+                } else if (res.status === 404 && !localOrder?.offlineOnly) {
+                    order = null;
                 }
             } catch (e) { }
 
@@ -3338,7 +3182,7 @@
                     <div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">
                         <i class="fas fa-circle-question" style="font-size: 2.5rem; margin-bottom: 0.8rem; color: #ef4444;"></i>
                         <h4 style="color:var(--text-main); font-size:1.15rem; margin-bottom: 0.3rem;">Order Reference Not Found</h4>
-                        <p style="font-size: 0.85rem; max-width: 400px; margin: 0 auto 1.25rem;">We couldn't locate reference <strong>${queryRef}</strong>. Please check your order code or contact our Ghana dispatch team directly.</p>
+                        <p style="font-size: 0.85rem; max-width: 400px; margin: 0 auto 1.25rem;">We couldn't locate reference <strong>${escapeHtml(queryRef)}</strong>. Please check your full <strong>#SNK-</strong> order code or contact our Ghana dispatch team directly.</p>
                         <a href="https://wa.me/233501019565?text=Hello%20SnEAKs,%20could%20you%20help%20me%20track%20my%20order%20${encodeURIComponent(queryRef)}?" target="_blank" class="btn-copy-momo" style="display:inline-flex; align-items:center; gap:6px; padding:8px 14px; text-decoration:none;">
                             <i class="fab fa-whatsapp"></i> Inquire via WhatsApp
                         </a>
@@ -3351,7 +3195,7 @@
         }
 
         function renderTrackOrderResult(order, container) {
-            const status = order.status || 'pending_payment';
+            const status = order.status || 'pending_dispatch';
             const isCancelled = status === 'cancelled';
 
             const isStep1Done = true;
@@ -3361,23 +3205,34 @@
 
             const statusLabels = {
                 'pending_payment': 'Order Received',
-                'payment_verified': 'Order Confirmed',
+                'payment_verified': 'Payment Verified',
                 'pending_dispatch': 'Preparing Dispatch in Vault',
                 'dispatched': 'In Transit / Dispatched',
                 'delivered': 'Delivered to Customer',
                 'cancelled': 'Order Cancelled'
             };
 
+            const paymentStatusLabels = {
+                'payable_on_delivery': 'Pay rider on delivery (Cash)',
+                'verified': 'Payment Verified',
+                'pending': 'Pending Verification'
+            };
+
             const dateStr = order.createdAt ? new Date(order.createdAt).toLocaleString('en-GH', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Recent';
+            const updatedStr = order.updatedAt ? new Date(order.updatedAt).toLocaleString('en-GH', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : dateStr;
+            const paymentDisplay = order.payment?.label || paymentStatusLabels[order.payment?.status] || 'Cash on Delivery';
+            const deliveryTier = order.delivery?.tier || 'Standard Delivery';
+            const hasCustomer = Boolean(order.customer && (order.customer.name || order.customer.address));
+            const hasItems = Array.isArray(order.items) && order.items.length > 0;
 
             container.innerHTML = `
                 <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.25rem;">
                     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:0.75rem; margin-bottom:1rem; flex-wrap:wrap; gap:8px;">
-                        <div>
-                            <strong style="font-size:1.1rem; color:var(--primary);">${order.orderRef}</strong>
-                            <span style="font-size:0.78rem; color:var(--text-muted); margin-left:8px;">Placed ${dateStr}</span>
+                        <div style="min-width:0;">
+                            <strong style="font-size:1rem; color:var(--primary); word-break:break-all;">${escapeHtml(order.orderRef)}</strong>
+                            <span style="font-size:0.78rem; color:var(--text-muted); margin-left:8px;">Placed ${escapeHtml(dateStr)}</span>
                         </div>
-                        <span class="status-badge-admin ${status}" style="font-size:0.8rem; padding:4px 10px;">${statusLabels[status] || status}</span>
+                        <span class="status-badge-admin ${escapeHtml(status)}" style="font-size:0.8rem; padding:4px 10px;">${escapeHtml(statusLabels[status] || status)}</span>
                     </div>
 
                     ${isCancelled ? `
@@ -3391,43 +3246,57 @@
                                 <div class="step-label">Order Placed</div>
                             </div>
                             <div class="track-step ${isStep2Done ? (isStep3Done ? 'completed' : 'active') : ''}">
-                                <div class="step-circle"><i class="fas ${isStep3Done ? 'fa-check' : 'fa-receipt'}"></i></div>
-                                <div class="step-label">Payment Verified</div>
+                                <div class="step-circle"><i class="fas ${isStep3Done ? 'fa-check' : 'fa-box-open'}"></i></div>
+                                <div class="step-label">Vault Confirmed</div>
                             </div>
                             <div class="track-step ${isStep3Done ? (isStep4Done ? 'completed' : 'active') : ''}">
                                 <div class="step-circle"><i class="fas ${isStep4Done ? 'fa-check' : 'fa-motorcycle'}"></i></div>
                                 <div class="step-label">Dispatched</div>
                             </div>
                             <div class="track-step ${isStep4Done ? 'completed' : ''}">
-                                <div class="step-circle"><i class="fas fa-box-open"></i></div>
+                                <div class="step-circle"><i class="fas fa-house-circle-check"></i></div>
                                 <div class="step-label">Delivered</div>
                             </div>
                         </div>
                     `}
 
                     <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:12px; margin-bottom:1rem; font-size:0.85rem;">
+                        ${hasCustomer ? `
+                            <div style="background:var(--bg-surface); padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border);">
+                                <strong style="color:var(--text-main); display:block; margin-bottom:4px;"><i class="fas fa-location-dot" style="color:var(--primary);"></i> Dropoff Destination:</strong>
+                                <div>${escapeHtml(order.customer.name || 'Customer')}</div>
+                                <div style="color:var(--text-muted);">${escapeHtml(order.customer.address || '')} (${escapeHtml(order.customer.region || 'Accra')})</div>
+                                ${order.customer.phone ? `<div style="color:var(--text-muted); margin-top:2px;">📞 ${escapeHtml(order.customer.phone)}</div>` : ''}
+                            </div>
+                        ` : `
+                            <div style="background:var(--bg-surface); padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border);">
+                                <strong style="color:var(--text-main); display:block; margin-bottom:4px;"><i class="fas fa-truck" style="color:var(--primary);"></i> Dispatch Status:</strong>
+                                <div>Tier: <strong>${escapeHtml(deliveryTier)}</strong></div>
+                                <div style="color:var(--text-muted); margin-top:2px;">Last updated: ${escapeHtml(updatedStr)}</div>
+                            </div>
+                        `}
                         <div style="background:var(--bg-surface); padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border);">
-                            <strong style="color:var(--text-main); display:block; margin-bottom:4px;"><i class="fas fa-location-dot" style="color:var(--primary);"></i> Dropoff Destination:</strong>
-                            <div>${order.customer?.name || 'Customer'}</div>
-                            <div style="color:var(--text-muted);">${order.customer?.address || ''} (${order.customer?.region || 'Accra'})</div>
-                            <div style="color:var(--text-muted); margin-top:2px;">📞 ${order.customer?.phone || ''}</div>
-                        </div>
-                        <div style="background:var(--bg-surface); padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border);">
-                            <strong style="color:var(--text-main); display:block; margin-bottom:4px;"><i class="fas fa-wallet" style="color:var(--primary);"></i> Payment & Pricing:</strong>
-                            <div>Method: <strong>${order.payment?.label || order.payment?.method || 'Cash on Delivery'}</strong></div>
-                            <div>Total Due: <strong style="color:var(--primary); font-size:0.95rem;">GH₵ ${(order.totalAmount || 0).toFixed(2)}</strong></div>
+                            <strong style="color:var(--text-main); display:block; margin-bottom:4px;"><i class="fas fa-wallet" style="color:var(--primary);"></i> Payment &amp; Pricing:</strong>
+                            <div>Method: <strong>${escapeHtml(paymentDisplay)}</strong></div>
+                            <div>Total Due: <strong style="color:var(--primary); font-size:0.95rem;">GH₵ ${(Number(order.totalAmount) || 0).toFixed(2)}</strong></div>
                         </div>
                     </div>
 
-                    <div style="background:var(--bg-surface); padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border); margin-bottom:1rem; font-size:0.83rem;">
-                        <strong style="color:var(--text-main); display:block; margin-bottom:6px;"><i class="fas fa-shoe-prints" style="color:var(--primary);"></i> Ordered Kicks:</strong>
-                        ${(order.items || []).map(i => `
-                            <div style="display:flex; justify-content:space-between; align-items:center; padding:4px 0; border-bottom:1px dashed var(--border);">
-                                <span><strong>${escapeHtml(i.name)}</strong> • Size: <em>${escapeHtml(i.size)}</em> (${escapeHtml(i.color || 'Standard')}) x${escapeHtml(i.quantity)}</span>
-                                <span style="font-weight:700; color:var(--primary);">GH₵ ${(i.price * i.quantity).toFixed(2)}</span>
-                            </div>
-                        `).join('')}
-                    </div>
+                    ${hasItems ? `
+                        <div style="background:var(--bg-surface); padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border); margin-bottom:1rem; font-size:0.83rem;">
+                            <strong style="color:var(--text-main); display:block; margin-bottom:6px;"><i class="fas fa-shoe-prints" style="color:var(--primary);"></i> Ordered Kicks:</strong>
+                            ${order.items.map(i => `
+                                <div style="display:flex; justify-content:space-between; align-items:center; padding:4px 0; border-bottom:1px dashed var(--border);">
+                                    <span><strong>${escapeHtml(i.name)}</strong> • Size: <em>${escapeHtml(i.size)}</em> (${escapeHtml(i.color || 'Standard')}) x${escapeHtml(i.quantity)}</span>
+                                    <span style="font-weight:700; color:var(--primary);">GH₵ ${(Number(i.price) * Number(i.quantity)).toFixed(2)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : `
+                        <div style="background:var(--bg-surface); padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border); margin-bottom:1rem; font-size:0.8rem; color:var(--text-muted);">
+                            <i class="fas fa-shield-halved" style="color:var(--primary);"></i> Personal delivery details and item lists are hidden on public order lookups for your privacy.
+                        </div>
+                    `}
 
                     <div style="display:flex; justify-content:flex-end; gap:8px;">
                         <a href="https://wa.me/233501019565?text=Hello%20SnEAKs%20Dispatch!%20I'm%20inquiring%20about%20my%20order%20${encodeURIComponent(order.orderRef)}." target="_blank" class="btn-copy-momo" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; padding:6px 12px;">
@@ -3557,7 +3426,7 @@
         // Size Pill Selection with Inventory Availability Check
         function selectCardSize(productId, size) {
             const product = products.find(p => p.id === productId);
-            const availableStock = product?.inventory?.[size] !== undefined ? product.inventory[size] : 5;
+            const availableStock = getSizeStock(product, size);
             if (availableStock <= 0) {
                 showToast(`<i class="fas fa-ban" style="color:#ef4444;"></i> Size <strong>${size}</strong> is currently sold out in the vault!`);
                 return;
@@ -3678,7 +3547,7 @@
                                     </div>
                                     <div class="size-pills-row" id="sizes-row-${p.id}">
                                         ${sizeOptions.map(s => {
-                    const sizeQty = inv[s] !== undefined ? inv[s] : 5;
+                    const sizeQty = inv[s] !== undefined ? Number(inv[s]) || 0 : 0;
                     const isOut = sizeQty <= 0;
                     const isLow = sizeQty > 0 && sizeQty <= 2;
 
@@ -3758,8 +3627,8 @@
             const product = products.find(p => p.id === id);
             if (!product) return;
 
-            const size = cardSelections[id]?.size || 'EU 42';
-            const availableStock = product.inventory?.[size] !== undefined ? product.inventory[size] : 5;
+            const size = cardSelections[id]?.size || pickDefaultSize(product);
+            const availableStock = getSizeStock(product, size);
             if (availableStock <= 0) {
                 showToast(`<i class="fas fa-ban" style="color:#ef4444;"></i> Size <strong>${size}</strong> is sold out in the vault!`);
                 return;
@@ -3771,14 +3640,14 @@
             addToCart(id, color, size);
         }
 
-        // Central Add to Cart with Inventory Decrement Cap
+        // Central Add to Cart with Inventory & Max-10 Cap
         function addToCart(id, customColor, customSize) {
             const product = products.find(p => p.id === id);
             if (!product) return;
 
-            const selectedSize = customSize || 'EU 42';
+            const selectedSize = customSize || pickDefaultSize(product);
             const selectedColor = customColor && customColor.trim() !== '' ? customColor.trim() : 'As shown';
-            const availableStock = product.inventory?.[selectedSize] !== undefined ? product.inventory[selectedSize] : 5;
+            const availableStock = getSizeStock(product, selectedSize);
 
             if (availableStock <= 0) {
                 showToast(`<i class="fas fa-ban" style="color:#ef4444;"></i> Size <strong>${selectedSize}</strong> is sold out!`);
@@ -3792,6 +3661,10 @@
             );
 
             const currentQtyInCart = existingItem ? existingItem.quantity : 0;
+            if (currentQtyInCart >= 10) {
+                showToast(`<i class="fas fa-exclamation-triangle" style="color:#f59e0b;"></i> Maximum <strong>10</strong> pairs per item per order!`);
+                return;
+            }
             if (currentQtyInCart + 1 > availableStock) {
                 showToast(`<i class="fas fa-exclamation-triangle" style="color:#f59e0b;"></i> Vault only has <strong>${availableStock}</strong> pair(s) in size <em>${selectedSize}</em>!`);
                 return;
@@ -3829,13 +3702,31 @@
         }
 
         function changeItemQty(index, delta) {
-            if (cart[index]) {
-                cart[index].quantity += delta;
-                if (cart[index].quantity <= 0) {
-                    cart.splice(index, 1);
-                }
+            const item = cart[index];
+            if (!item) return;
+
+            const nextQty = item.quantity + delta;
+            if (nextQty <= 0) {
+                cart.splice(index, 1);
                 saveCart();
+                return;
             }
+
+            if (delta > 0) {
+                if (nextQty > 10) {
+                    showToast(`<i class="fas fa-exclamation-triangle" style="color:#f59e0b;"></i> Maximum <strong>10</strong> pairs per item per order.`);
+                    return;
+                }
+                const product = products.find(p => p.id === item.id);
+                const availableStock = product ? getSizeStock(product, item.size) : 10;
+                if (nextQty > availableStock) {
+                    showToast(`<i class="fas fa-exclamation-triangle" style="color:#f59e0b;"></i> Vault only has <strong>${availableStock}</strong> pair(s) in size <em>${item.size}</em>!`);
+                    return;
+                }
+            }
+
+            item.quantity = nextQty;
+            saveCart();
         }
 
         function removeItemFromCart(index) {
@@ -3978,14 +3869,18 @@
             const product = products.find(p => p.id === id);
             if (!product) return;
 
-            const currentSize = cardSelections[id]?.size || 'EU 42';
+            const currentSize = (cardSelections[id]?.size && getSizeStock(product, cardSelections[id].size) > 0)
+                ? cardSelections[id].size
+                : pickDefaultSize(product);
             const currentColor = cardSelections[id]?.color || '';
             const sizeOptions = ['EU 39', 'EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44', 'EU 45'];
+            const totalStock = sizeOptions.reduce((sum, s) => sum + getSizeStock(product, s), 0);
+            const isAllSoldOut = totalStock <= 0;
 
             document.getElementById('quick-view-content').innerHTML = `
                 <div class="quick-view-body">
                     <div class="quick-view-img-wrapper">
-                        <img src="${product.image}" alt="${product.name}" class="quick-view-img" onerror="this.onerror=null; this.src='${product.fallbackImage || product.image || 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600'}';">
+                        <img src="${product.image}" alt="${escapeHtml(product.name)}" class="quick-view-img" onerror="this.onerror=null; this.src='${product.fallbackImage || product.image || 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600'}';">
                     </div>
                     <div class="quick-view-details">
                         <div class="category" style="margin-bottom: 0.3rem;">
@@ -3996,29 +3891,54 @@
                         <p class="description">${escapeHtml(product.description)}</p>
                         
                         <div class="input-group" style="margin-bottom: 1rem;">
-                            <label style="font-size:0.85rem; font-weight:700;">Select Size:</label>
+                            <label style="font-size:0.85rem; font-weight:700;">Select Size (${totalStock} left in vault):</label>
                             <div class="size-pills-row" id="qv-sizes-row">
-                                ${sizeOptions.map(s => `
-                                    <button 
-                                        type="button" 
-                                        class="size-pill ${s === currentSize ? 'selected' : ''}" 
-                                        onclick="selectQuickViewSize('${s}')">
-                                        ${s}
-                                    </button>
-                                `).join('')}
+                                ${sizeOptions.map(s => {
+                                    const sizeQty = getSizeStock(product, s);
+                                    const isOut = sizeQty <= 0;
+                                    const isLow = sizeQty > 0 && sizeQty <= 2;
+                                    if (isOut) {
+                                        return `
+                                            <button 
+                                                type="button" 
+                                                data-size="${s}"
+                                                class="size-pill out-of-stock" 
+                                                title="Size ${s} is sold out"
+                                                onclick="handleSoldOutSizeClick('${s}')">
+                                                ${s}
+                                            </button>
+                                        `;
+                                    }
+                                    return `
+                                        <button 
+                                            type="button" 
+                                            data-size="${s}"
+                                            class="size-pill ${s === currentSize ? 'selected' : ''}" 
+                                            title="${sizeQty} available in vault"
+                                            onclick="selectQuickViewSize('${s}')">
+                                            ${s}${isLow ? `<span class="low-stock-dot" title="Only ${sizeQty} left!"></span>` : ''}
+                                        </button>
+                                    `;
+                                }).join('')}
                             </div>
-                            <input type="hidden" id="qv-size-${product.id}" value="${currentSize}">
+                            <input type="hidden" id="qv-size-${product.id}" value="${isAllSoldOut ? '' : currentSize}">
                         </div>
 
                         <div class="input-group" style="margin-bottom: 1.25rem;">
                             <label for="qv-color-${product.id}" style="font-size:0.85rem; font-weight:700;">Preferred Color / Customization:</label>
-                            <input type="text" id="qv-color-${product.id}" placeholder="e.g. As shown, Black/White, Bred" value="${currentColor}">
+                            <input type="text" id="qv-color-${product.id}" placeholder="e.g. As shown, Black/White, Bred" value="${escapeHtml(currentColor)}">
                         </div>
 
                         <div style="display: flex; gap: 10px;">
-                            <button class="btn-drawer-checkout" style="flex:1;" onclick="addFromQuickView(${product.id})">
-                                <i class="fas fa-bag-shopping"></i> Add to Bag
-                            </button>
+                            ${isAllSoldOut ? `
+                                <button class="btn-drawer-checkout" style="flex:1; opacity:0.45; cursor:not-allowed;" disabled>
+                                    <i class="fas fa-ban"></i> Sold Out
+                                </button>
+                            ` : `
+                                <button class="btn-drawer-checkout" style="flex:1;" onclick="addFromQuickView(${product.id})">
+                                    <i class="fas fa-bag-shopping"></i> Add to Bag
+                                </button>
+                            `}
                             <button class="btn-wa-direct" onclick="orderDirectWhatsApp(${product.id})" title="Order via WhatsApp">
                                 <i class="fab fa-whatsapp"></i>
                             </button>
@@ -4037,7 +3957,7 @@
             const row = document.getElementById('qv-sizes-row');
             if (row) {
                 row.querySelectorAll('.size-pill').forEach(btn => {
-                    btn.classList.toggle('selected', btn.textContent.trim() === size);
+                    btn.classList.toggle('selected', btn.getAttribute('data-size') === size);
                 });
             }
         }
@@ -4115,15 +4035,16 @@
             document.getElementById('wishlist-modal').classList.remove('active');
         }
 
-        // Payment Method (Cash on Delivery)
-        function switchPayMethod(method = 'cod') {
-            selectedPayMethod = 'cod';
-        }
-
         // Checkout Modal
         function openCheckoutModal() {
-            if (cart.length === 0) return alert("Your shopping bag is empty!");
+            if (cart.length === 0) {
+                showToast('<i class="fas fa-shopping-bag" style="color:var(--primary);"></i> Your shopping bag is empty!');
+                return;
+            }
             closeCart();
+
+            const payMsgEl = document.getElementById('payment-message');
+            if (payMsgEl) payMsgEl.innerHTML = '';
 
             const preview = document.getElementById('checkout-items-preview');
             const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
@@ -4148,21 +4069,13 @@
             document.getElementById('checkout-modal').classList.remove('active');
         }
 
-        function copyMoMoNumber(btn) {
-            navigator.clipboard.writeText("0256514988").then(() => {
-                const originalText = btn.innerHTML;
-                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
-                btn.style.background = '#10b981';
-                setTimeout(() => {
-                    btn.innerHTML = originalText;
-                    btn.style.background = 'var(--gold)';
-                }, 2000);
-            });
-        }
-
         // Order Submission Processing
         document.getElementById('payment-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+
+            const payBtn = document.getElementById('pay-btn');
+            const payMsgEl = document.getElementById('payment-message');
+            if (payMsgEl) payMsgEl.innerHTML = '';
 
             const name = document.getElementById('cust-name').value.trim();
             const phone = document.getElementById('cust-phone').value.trim();
@@ -4173,11 +4086,13 @@
             const orderRefBytes = new Uint8Array(16);
             window.crypto.getRandomValues(orderRefBytes);
             let orderRef = '#SNK-' + Array.from(orderRefBytes, byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
-            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            let total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
-            let paymentMethodName = "Cash on Delivery (Pay rider on arrival)";
-
+            let paymentMethodName = "Cash on Delivery (Pay rider upon arrival)";
             let waUrl = null;
+            let backendOrder = null;
+            let savedOfflineOnly = false;
+
             const itemsSnapshot = cart.map(i => ({
                 id: i.id,
                 name: i.name,
@@ -4187,6 +4102,11 @@
                 quantity: i.quantity,
                 image: i.image
             }));
+
+            if (payBtn) {
+                payBtn.disabled = true;
+                payBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting Order...';
+            }
 
             // Attempt to persist order to Node.js backend API
             const apiUrl = getApiUrl();
@@ -4199,19 +4119,38 @@
                         paymentMethod: selectedPayMethod,
                         items: itemsSnapshot
                     }),
-                    signal: AbortSignal.timeout(4000)
+                    signal: AbortSignal.timeout(5000)
                 });
-                if (res.ok) {
-                    const json = await res.json();
-                    if (json.success && json.data) {
-                        orderRef = json.data.orderRef;
-                        waUrl = json.data.whatsappDispatchUrl;
-                        isBackendConnected = true;
-                        console.log('✅ Order saved to backend database:', orderRef);
+
+                const json = await res.json().catch(() => ({}));
+
+                if (!res.ok) {
+                    const errMsg = json.message || 'Unable to submit order. Please check your details and available stock.';
+                    if (payMsgEl) {
+                        payMsgEl.innerHTML = `<span style="color:#ef4444; font-weight:700;"><i class="fas fa-circle-exclamation"></i> ${escapeHtml(errMsg)}</span>`;
                     }
+                    showToast(`<i class="fas fa-circle-exclamation" style="color:#ef4444;"></i> ${escapeHtml(errMsg)}`);
+                    await fetchProductsFromBackend();
+                    return;
+                }
+
+                if (json.success && json.data) {
+                    backendOrder = json.data;
+                    orderRef = backendOrder.orderRef;
+                    waUrl = backendOrder.whatsappDispatchUrl;
+                    total = Number(backendOrder.totalAmount ?? total);
+                    paymentMethodName = backendOrder.payment?.label || paymentMethodName;
+                    isBackendConnected = true;
+                    console.log('✅ Order saved to backend database:', orderRef);
                 }
             } catch (err) {
-                console.log('ℹ️ Order saved locally (backend offline or unopened):', err);
+                savedOfflineOnly = true;
+                console.log('ℹ️ Order saved locally (backend offline or unreachable):', err);
+            } finally {
+                if (payBtn) {
+                    payBtn.disabled = false;
+                    payBtn.innerHTML = '<i class="fas fa-check-circle"></i> Confirm & Submit Order';
+                }
             }
 
             if (!waUrl) {
@@ -4233,17 +4172,20 @@
                 waUrl = `https://wa.me/233501019565?text=${encodeURIComponent(waMsg)}`;
             }
 
-            // Always save order to local storage cache so it appears immediately in the Orders Desk
-            const orderRecord = {
+            // Save order summary to local storage cache for quick lookup on this device
+            const orderRecord = backendOrder ? { ...backendOrder } : {
                 orderRef: orderRef,
                 createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
                 customer: { name, phone, email, address, region },
-                payment: { method: selectedPayMethod, label: paymentMethodName },
+                payment: { method: selectedPayMethod, label: paymentMethodName, status: 'payable_on_delivery' },
+                delivery: { tier: total >= 800 ? 'Free Express Dispatch' : 'Standard Delivery', fee: 0 },
                 items: itemsSnapshot,
                 subtotal: total,
                 totalAmount: total,
                 status: 'pending_dispatch',
-                whatsappDispatchUrl: waUrl
+                whatsappDispatchUrl: waUrl,
+                offlineOnly: savedOfflineOnly
             };
 
             const storedOrders = JSON.parse(localStorage.getItem('sneaks_orders')) || [];
@@ -4266,21 +4208,25 @@
             document.getElementById('btn-wa-confirm-order').href = waUrl;
             window.latestPlacedOrderRef = orderRef;
 
-            // Automatically decrement local inventory stock for ordered sneakers
-            try {
-                itemsSnapshot.forEach(item => {
-                    const prod = products.find(p => p.id === item.id);
-                    if (prod && prod.inventory) {
-                        const curStock = prod.inventory[item.size] !== undefined ? prod.inventory[item.size] : 5;
-                        prod.inventory[item.size] = Math.max(0, curStock - item.quantity);
-                    }
-                });
-                const invCache = {};
-                products.forEach(p => { invCache[p.id] = p.inventory; });
-                localStorage.setItem('sneaks_inventory', JSON.stringify(invCache));
-                renderProducts();
-            } catch (invErr) {
-                console.error('Local inventory decrement error:', invErr);
+            if (backendOrder) {
+                await fetchProductsFromBackend();
+            } else {
+                // Offline mode: decrement local inventory cache
+                try {
+                    itemsSnapshot.forEach(item => {
+                        const prod = products.find(p => p.id === item.id);
+                        if (prod && prod.inventory) {
+                            const curStock = getSizeStock(prod, item.size);
+                            prod.inventory[item.size] = Math.max(0, curStock - item.quantity);
+                        }
+                    });
+                    const invCache = {};
+                    products.forEach(p => { invCache[p.id] = p.inventory; });
+                    localStorage.setItem('sneaks_inventory', JSON.stringify(invCache));
+                    renderProducts();
+                } catch (invErr) {
+                    console.error('Local inventory decrement error:', invErr);
+                }
             }
 
             // Clear Cart & Reset Form
@@ -4297,10 +4243,6 @@
 
         function showCodHelp() {
             alert("How Cash on Delivery Works:\n\n1. Select your size (EU 39–45) and custom color.\n2. Tap 'Add to Bag'.\n3. Tap 'Proceed to Checkout'.\n4. Enter your delivery address in Accra or nationwide.\n5. Inspect your kicks upon doorstep arrival and pay the dispatch rider in cash!");
-        }
-
-        function showMoMoHelp() {
-            showCodHelp();
         }
 
         // Toast Notification System
