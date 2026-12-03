@@ -82,46 +82,39 @@ function seedProductsIfNecessary(db) {
         const jsonProducts = JSON.parse(fileData || '[]');
         if (!Array.isArray(jsonProducts) || jsonProducts.length === 0) return;
 
-        const countRow = db.prepare('SELECT COUNT(*) as count FROM products').get();
-        const existingCount = countRow ? countRow.count : 0;
+        const insertOrReplace = db.prepare(`
+            INSERT INTO products (id, name, price, originalPrice, tag, category, image, fallbackImage, description, inventory, createdAt, updatedAt)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET
+                price = excluded.price,
+                originalPrice = excluded.originalPrice,
+                updatedAt = excluded.updatedAt
+            WHERE products.price IS NOT excluded.price
+                OR products.originalPrice IS NOT excluded.originalPrice
+        `);
 
-        // If table is empty or missing items from JSON, seed/sync them
-        if (existingCount < jsonProducts.length) {
-            const insertOrReplace = db.prepare(`
-                INSERT INTO products (id, name, price, originalPrice, tag, category, image, fallbackImage, description, inventory, createdAt, updatedAt)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(id) DO UPDATE SET
-                    name = excluded.name,
-                    price = excluded.price,
-                    originalPrice = excluded.originalPrice,
-                    tag = excluded.tag,
-                    category = excluded.category,
-                    image = excluded.image,
-                    fallbackImage = excluded.fallbackImage,
-                    description = excluded.description,
-                    inventory = excluded.inventory,
-                    updatedAt = excluded.updatedAt
-            `);
-
-            const now = new Date().toISOString();
-            for (const p of jsonProducts) {
-                const invStr = typeof p.inventory === 'object' ? JSON.stringify(p.inventory) : (p.inventory || '{}');
-                insertOrReplace.run(
-                    p.id,
-                    p.name,
-                    Number(p.price) || 0,
-                    Number(p.originalPrice) || Number(p.price) || 0,
-                    p.tag || 'New Drop',
-                    p.category || 'Casual',
-                    p.image,
-                    p.fallbackImage || 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600',
-                    p.description || '',
-                    invStr,
-                    p.createdAt || now,
-                    now
-                );
-            }
-            console.log(`[SQLite] Seeded ${jsonProducts.length} sneakers into SQLite products table.`);
+        const now = new Date().toISOString();
+        let updatedCount = 0;
+        for (const p of jsonProducts) {
+            const invStr = typeof p.inventory === 'object' ? JSON.stringify(p.inventory) : (p.inventory || '{}');
+            const result = insertOrReplace.run(
+                p.id,
+                p.name,
+                Number(p.price) || 0,
+                Number(p.originalPrice) || Number(p.price) || 0,
+                p.tag || 'New Drop',
+                p.category || 'Casual',
+                p.image,
+                p.fallbackImage || 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600',
+                p.description || '',
+                invStr,
+                p.createdAt || now,
+                now
+            );
+            updatedCount += Number(result.changes);
+        }
+        if (updatedCount > 0) {
+            console.log(`[SQLite] Seeded or synchronized ${updatedCount} sneaker prices.`);
         }
     } catch (err) {
         console.error('[SQLite] Error seeding products:', err);
