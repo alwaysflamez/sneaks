@@ -1832,12 +1832,6 @@
                 gap: 6px;
             }
 
-            .backend-pill {
-                margin-left: 0;
-                font-size: 0.68rem;
-                padding: 2px 8px;
-            }
-
             /* Apple Bottom Sheet Modal Conversion */
             .modal {
                 align-items: flex-end;
@@ -2139,44 +2133,6 @@
             visibility: visible;
         }
 
-        /* Backend Status Pill */
-        .backend-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            padding: 3px 12px;
-            border-radius: var(--radius-full);
-            font-size: 0.72rem;
-            cursor: pointer;
-            transition: var(--transition);
-            margin-left: 10px;
-        }
-
-        .backend-pill:hover {
-            background: rgba(255, 255, 255, 0.2);
-            border-color: rgba(255, 255, 255, 0.4);
-            transform: translateY(-1px);
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            display: inline-block;
-        }
-
-        .status-dot.online {
-            background: #10b981;
-            box-shadow: 0 0 8px #10b981;
-        }
-
-        .status-dot.offline {
-            background: #f59e0b;
-            box-shadow: 0 0 6px #f59e0b;
-        }
-
         .status-badge-admin {
             display: inline-block;
             font-size: 0.72rem;
@@ -2320,10 +2276,6 @@
     <div class="announcement-bar">
         <span><span class="announcement-badge">EXCLUSIVE DROP</span> Authentic Kicks Delivered Across Accra &
             Nationwide!</span>
-        <span class="backend-pill" id="backend-status-pill" title="Backend status">
-            <span class="status-dot offline" id="status-dot"></span>
-            <span id="status-text">Backend: Connecting...</span>
-        </span>
     </div>
 
     <!-- NAVBAR -->
@@ -3034,37 +2986,11 @@
             return 'http://localhost:5000/api';
         }
 
-        async function checkBackendStatus() {
-            const apiUrl = getApiUrl();
-            const statusDot = document.getElementById('status-dot');
-            const statusText = document.getElementById('status-text');
-
-            try {
-                const startTime = performance.now();
-                const res = await fetch(`${apiUrl}/health`, { method: 'GET', signal: AbortSignal.timeout(3000) });
-                const pingTime = Math.round(performance.now() - startTime);
-
-                if (res.ok) {
-                    await res.json();
-                    isBackendConnected = true;
-
-                    if (statusDot) statusDot.className = 'status-dot online';
-                    if (statusText) statusText.textContent = `Backend: Connected (${pingTime}ms)`;
-                    return true;
-                }
-            } catch (err) {
-                isBackendConnected = false;
-                if (statusDot) statusDot.className = 'status-dot offline';
-                if (statusText) statusText.textContent = 'Vault: Standalone Mode';
-                return false;
-            }
-            return false;
-        }
-
         async function fetchProductsFromBackend() {
             try {
-                const res = await fetch(`${getApiUrl()}/products`, { signal: AbortSignal.timeout(3000) });
+                const res = await fetch(`${getApiUrl()}/products`, { signal: AbortSignal.timeout(4000) });
                 if (res.ok) {
+                    isBackendConnected = true;
                     const json = await res.json();
                     if (json.success && Array.isArray(json.data) && json.data.length > 0) {
                         products.length = 0;
@@ -3344,9 +3270,7 @@
             updateWishlistBadge();
             renderFilters();
             renderProducts();
-            checkBackendStatus().then(online => {
-                if (online) fetchProductsFromBackend();
-            });
+            fetchProductsFromBackend();
         }
 
         function saveCart() {
