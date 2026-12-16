@@ -1,15 +1,36 @@
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 const { DatabaseSync } = require('node:sqlite');
 
-const DB_DIR = path.join(__dirname, '..', 'data');
-const DB_PATH = path.join(DB_DIR, 'sneaks.db');
-const PRODUCTS_JSON = path.join(DB_DIR, 'products.json');
-const ORDERS_JSON = path.join(DB_DIR, 'orders.json');
+const DATA_DIR = path.join(__dirname, '..', 'data');
+const PRODUCTS_JSON = path.join(DATA_DIR, 'products.json');
+const ORDERS_JSON = path.join(DATA_DIR, 'orders.json');
 
-// Ensure data directory exists
-if (!fs.existsSync(DB_DIR)) {
-    fs.mkdirSync(DB_DIR, { recursive: true });
+function isDirectoryWritable(dirPath) {
+    try {
+        if (!fs.existsSync(dirPath)) {
+            fs.mkdirSync(dirPath, { recursive: true });
+        }
+        fs.accessSync(dirPath, fs.constants.W_OK);
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+const IS_EPHEMERAL_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const CAN_WRITE_DATA_DIR = !IS_EPHEMERAL_SERVERLESS && isDirectoryWritable(DATA_DIR);
+const DB_PATH = process.env.DB_PATH
+    ? path.resolve(process.env.DB_PATH)
+    : (CAN_WRITE_DATA_DIR
+        ? path.join(DATA_DIR, 'sneaks.db')
+        : path.join(os.tmpdir(), 'sneaks.db'));
+
+// Ensure the target database directory exists
+const dbParentDir = path.dirname(DB_PATH);
+if (!fs.existsSync(dbParentDir)) {
+    fs.mkdirSync(dbParentDir, { recursive: true });
 }
 
 let dbInstance = null;
@@ -75,11 +96,22 @@ function initDatabase() {
     }
 }
 
+function loadProductsSeedData() {
+    if (fs.existsSync(PRODUCTS_JSON)) {
+        const fileData = fs.readFileSync(PRODUCTS_JSON, 'utf8');
+        return JSON.parse(fileData || '[]');
+    }
+    try {
+        // Explicit require ensures serverless bundlers (e.g. Vercel NFT) include products.json
+        return require('../data/products.json');
+    } catch (e) {
+        return [];
+    }
+}
+
 function seedProductsIfNecessary(db) {
     try {
-        if (!fs.existsSync(PRODUCTS_JSON)) return;
-        const fileData = fs.readFileSync(PRODUCTS_JSON, 'utf8');
-        const jsonProducts = JSON.parse(fileData || '[]');
+        const jsonProducts = loadProductsSeedData();
         if (!Array.isArray(jsonProducts) || jsonProducts.length === 0) return;
 
         const insertOrReplace = db.prepare(`
@@ -168,6 +200,7 @@ function getDb() {
 
 // Backup sync utility to keep JSON files updated for offline or standalone fallback
 function syncBackups() {
+    if (!CAN_WRITE_DATA_DIR) return;
     try {
         const db = getDb();
         const productsRaw = db.prepare('SELECT * FROM products ORDER BY id ASC').all();
